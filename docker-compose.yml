@@ -1,0 +1,77 @@
+version: '3.8'
+
+services:
+  # --- YOUR NETWORK SEGMENTS ---
+  user_workstation:
+    image: nicolaka/netshoot
+    container_name: user_workstation
+    command: sleep infinity
+    networks:
+      user_net:
+        ipv4_address: 10.6.0.10
+
+  web_server:
+    image: nicolaka/netshoot
+    container_name: web_server
+    command: sleep infinity
+    networks:
+      user_net:
+        ipv4_address: 10.6.0.20
+      web_net:
+        ipv4_address: 10.2.0.10
+
+  app_server:
+    image: nicolaka/netshoot
+    container_name: app_server
+    command: sleep infinity
+    networks:
+      web_net:
+        ipv4_address: 10.2.0.20
+      app_net:
+        ipv4_address: 10.3.0.10
+
+  database:
+    image: nicolaka/netshoot
+    container_name: database
+    command: sleep infinity
+    networks:
+      app_net:
+        ipv4_address: 10.3.0.20
+
+  # --- YOUR NEW INTEGRATION LAYER ---
+  influxdb:
+    image: influxdb:2.7
+    container_name: influxdb
+    ports:
+      - "8086:8086" # Opens the port so Python can talk to it
+    environment:
+      # These variables automatically set up your database so you don't have to!
+      - DOCKER_INFLUXDB_INIT_MODE=setup
+      - DOCKER_INFLUXDB_INIT_USERNAME=admin
+      - DOCKER_INFLUXDB_INIT_PASSWORD=adminpassword
+      - DOCKER_INFLUXDB_INIT_ORG=titan_traffic
+      - DOCKER_INFLUXDB_INIT_BUCKET=network_events
+      - DOCKER_INFLUXDB_INIT_ADMIN_TOKEN=my-super-secret-token
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    ports:
+      - "3000:3000" # Opens the port for your web browser
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=adminpassword
+
+# Define the isolated subnets
+networks:
+  user_net:
+    ipam:
+      config:
+        - subnet: 10.6.0.0/24
+  web_net:
+    ipam:
+      config:
+        - subnet: 10.2.0.0/24
+  app_net:
+    ipam:
+      config:
+        - subnet: 10.3.0.0/24

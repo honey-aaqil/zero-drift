@@ -1,0 +1,62 @@
+[
+  {
+    "src_ip": "10.6.0.2",
+    "dst_ip": "10.2.0.10",
+    "dst_port": 80,
+    "protocol": "TCP"
+  },
+  {
+    "src_ip": "10.6.0.3",
+    "dst_ip": "10.2.0.10",
+    "dst_port": 443,
+    "protocol": "TCP"
+  },
+  {
+    "src_ip": "10.2.0.10",
+    "dst_ip": "10.3.0.5",
+    "dst_port": 8080,
+    "protocol": "TCP"
+  },
+  {
+    "src_ip": "10.2.0.10",
+    "dst_ip": "10.3.0.5",
+    "dst_port": 443,
+    "protocol": "TCP"
+  },
+  {
+    "src_ip": "10.3.0.5",
+    "dst_ip": "10.4.0.20",
+    "dst_port": 5432,
+    "protocol": "TCP"
+  },
+  {
+    "src_ip": "10.3.0.5",
+    "dst_ip": "10.4.0.20",
+    "dst_port": 3306,
+    "protocol": "TCP"
+  },
+  {
+    "src_ip": "10.6.0.2",
+    "dst_ip": "10.4.0.20",
+    "dst_port": 5432,
+    "protocol": "TCP"
+  },
+  {
+    "src_ip": "10.6.0.2",
+    "dst_ip": "10.3.0.5",
+    "dst_port": 22,
+    "protocol": "TCP"
+  },
+  {
+    "src_ip": "10.2.0.10",
+    "dst_ip": "10.4.0.20",
+    "dst_port": 3306,
+    "protocol": "TCP"
+  },
+  {
+    "src_ip": "10.6.0.3",
+    "dst_ip": "10.2.0.10",
+    "dst_port": 8443,
+    "protocol": "TCP"
+  }
+]
